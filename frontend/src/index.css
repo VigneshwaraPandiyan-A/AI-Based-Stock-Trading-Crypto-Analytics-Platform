@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-darkbg text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-neoncyan selection:text-darkbg;
+  }
+
+  /* Sleek modern scrollbars resembling premium Bloomberg/TradingView terminal frames */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-darkbg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full hover:bg-zinc-700;
+  }
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  @apply bg-[#161A1E]/75 backdrop-blur-md border border-[#2A3035] shadow-2xl rounded-xl transition-all duration-300;
+}
+
+.glass-panel-hover {
+  @apply hover:border-[#00F2FE]/50 hover:shadow-[0_0_20px_rgba(0,242,254,0.15)];
+}
+
+/* Dynamic glow badges */
+.neon-glow-green {
+  text-shadow: 0 0 10px rgba(0, 192, 118, 0.4);
+}
+
+.neon-glow-red {
+  text-shadow: 0 0 10px rgba(255, 59, 48, 0.4);
+}
+
+.neon-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+.neon-glow-purple {
+  text-shadow: 0 0 10px rgba(138, 43, 226, 0.4);
+}
+
+/* Custom background grid accent */
+.grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(42, 48, 53, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 48, 53, 0.15) 1px, transparent 1px);
+}

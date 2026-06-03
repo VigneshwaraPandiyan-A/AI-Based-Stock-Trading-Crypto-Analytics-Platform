@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # Database container
+  mongodb:
+    image: mongo:6.0
+    container_name: mern_trading_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - trading_network
+
+  # Express API and Simulator container
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: mern_trading_backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/ai-trading-platform
+      - PORT=5000
+      - JWT_SECRET=supersecretkeyforaitradingplatform2026
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+    networks:
+      - trading_network
+
+  # Vite Client React container
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: mern_trading_frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - trading_network
+
+volumes:
+  mongo_data:
+
+networks:
+  trading_network:
+    driver: bridge
