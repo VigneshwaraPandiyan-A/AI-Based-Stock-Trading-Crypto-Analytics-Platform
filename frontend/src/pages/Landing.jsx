@@ -32,9 +32,9 @@ const Landing = ({ setCurrentPage }) => {
 
         {/* Heading */}
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-none max-w-4xl">
-          Empower Your Trades with{' '}
+          AI Stock Trading &{' '}
           <span className="bg-gradient-to-r from-neoncyan via-white to-neonpurple bg-clip-text text-transparent">
-            Deep Learning AI
+            Crypto Analytics Platform
           </span>
         </h1>
 
@@ -93,7 +93,7 @@ const Landing = ({ setCurrentPage }) => {
 
       {/* Footer */}
       <footer className="border-t border-darkborder py-6 z-10 text-center text-xs text-slate-500 font-mono">
-        <p>© 2026 ANTIGRAVITY AI TRADING INC. BUILT FOR MODERN TRADERS.</p>
+        <p>© 2026 AI TRADING INC. BUILT FOR MODERN TRADERS.</p>
       </footer>
 
     </div>
